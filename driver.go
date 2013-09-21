@@ -26,27 +26,26 @@ package firebirdsql
 import (
     "database/sql"
     "database/sql/driver"
-//    "fmt"
-//    "net"
 )
 
-type firebirdsqlDriver struct{
-    addr string
-    dbName string
-    user string
-    passwd string
-    wp *wireProtocol
-}
+type firebirdsqlDriver struct{}
 
 func (d *firebirdsqlDriver) Open(dsn string) (driver.Conn, error) {
-    var err error
-    d.addr, d.dbName, d.user, d.passwd, err = parseDSN(dsn)
-    d.wp, err = NewWireProtocol(d.addr)
+    addr, dbName, user, passwd, err := parseDSN(dsn)
+    wp, err := NewWireProtocol(addr)
     if err != nil {
         return nil, err
     }
 
-    return nil, err
+    fc := &firebirdsqlConn {
+        wp: wp,
+        addr: addr,
+        dbName: dbName,
+        user: user,
+        passwd: passwd,
+    }
+
+    return fc, err
 }
 
 func init() {
