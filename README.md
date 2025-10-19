@@ -1,7 +1,5 @@
 # firebirdsql (Go firebird sql driver)
 
-Firebird RDBMS https://firebirdsql.org SQL driver for Go
-
 ## Requirements
 
 * Firebird 2.5 or higher
@@ -10,14 +8,6 @@ Firebird RDBMS https://firebirdsql.org SQL driver for Go
 ## Example
 
 ```go
-package main
-
-import (
-    "fmt"
-    "database/sql"
-    _ "github.com/nakagami/firebirdsql"
-)
-
 func main() {
     var n int
     conn, _ := sql.Open("firebirdsql", "user:password@servername/foo/bar.fdb")
@@ -32,13 +22,6 @@ func main() {
 See also driver_test.go
 
 ```go
-   package main
-
-      import (
-       "fmt"
-       "github.com/nakagami/firebirdsql"
-   )
-
    func main() {
        dsn := "user:password@servername/foo/bar.fdb"
        events := []string{"my_event", "order_created"}
@@ -72,20 +55,3 @@ user:password@servername[:port_number]/database_name_or_file[?params1=value1[&pa
 - servername: Firebird server's host name or IP address.
 - port_number: Port number. default value is 3050.
 - database_name_or_file: Database path (or alias name).
-
-### Optional
-
-param1, param2... are
-
-| Name | Description | Default | Note |
-| --- | --- | --- | --- |
-| auth_plugin_name | Authentication plugin name. | Srp256 | Srp256/Srp/Legacy_Auth are available. |
-| column_name_to_lower | Force column name to lower | false | For "github.com/jmoiron/sqlx" |
-| role | Role name | | |
-| timezone | Time Zone name | | For Firebird 4.0+ |
-| wire_crypt | Enable wire data encryption or not. | true | For Firebird 3.0+ |
-| charset | Firebird Charecter Set | | |
-
-## GORM for Firebird
-
-See https://github.com/flylink888/gorm-firebird
